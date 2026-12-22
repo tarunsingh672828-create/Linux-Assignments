@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linux Assignments</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --page: #f6f1eb;
+    --lavender: #e8dcef;
+    --purple: #604477;
+    --purple-light: #76558c;
+    --purple-deep: #49325f;
+    --shadow: rgba(75,48,93,0.12);
+    --ink: #49325f;
+    --muted: #806e8d;
+    --line: #ded1e5;
+}
+
+body { 
+        font-family: 'Nunito', sans-serif; 
+        width: 100%; 
+        height: 100%; 
+        color: var(--ink); 
+        background: var(--page); 
+}
+
+.Ridam-home-page {
+    height: 100vh;
+    background-color: #f6f1eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.Ridam-home-page::before,
+.Ridam-home-page::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background-color: rgba(96, 68, 119, 0.18);
+    border: 1px solid rgba(96, 68, 119, 0.10);
+    pointer-events: none;
+}
+
+.Ridam-home-page::before {
+    top: -145px;
+    left: -105px;
+}
+
+.Ridam-home-page::after {
+    right: -135px;
+    bottom: -165px;
+}
+
+.Ridam-landing {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    
+}
+
+.Ridam-landing-card {
+    width: 520px;
+    padding: 54px 28px;
+    text-align: center;
+    background-color: white;
+    border: 1px solid #e8dcef;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(75, 48, 93, 0.13);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.Ridam-landing-title {
+    display: inline-block;
+    color: #604477;
+    font-family: Georgia, serif;
+    font-size: 90px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 15px;
+    transition: color 0.3s ease;
+}
+
+.Ridam-landing-title:hover {
+    color: #76588d;
+}
+
+.Ridam-landing-card h2 {
+    color: #49325f;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.Ridam-course {
+    color: #76558c;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.Ridam-description {
+    color: #806e8d;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.Ridam-landing-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #604477;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.Ridam-landing-button:hover {
+    background-color: #76588d;
+    transform: translateY(-2px);
+}
+
+.Ridam-landing-button:hover {
+    background-color: #49325f;
+}
+
+.Ridam-social-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.Ridam-social-links a {
+    color: #604477;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.Ridam-social-links a:hover {
+    color: #49325f;
+    background-color: #e8dcef;
+}
+
+.Ridam-social-links i {
+    margin-right: 5px;
+}
+
+@media (max-width: 500px) {
+    .Ridam-landing-card {
+        width: 100%;
+        padding: 35px 15px;
+    }
+
+    .Ridam-landing-title {
+        font-size: 65px;
+    }
+
+    .Ridam-landing-card h2 {
+        font-size: 21px;
+    }
+
+    .Ridam-social-links {
+        gap: 18px;
+    }
+}
+
+.Ridam-social-links a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.Ridam-social-links a:hover {
+    color: #76588d;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .Ridam-landing-card {
+        width: 100%;
+        max-width: 520px;
+        padding: 42px 20px;
+    }
+
+    .Ridam-landing-title {
+        font-size: 72px;
+    }
+
+    .Ridam-home-page::before,
+    .Ridam-home-page::after {
+        width: 230px;
+        height: 230px;
+    }
+}
+
+.Ridam-landing {
+    align-items: center;
+    min-height: 440px;
+}
+
+.Ridam-landing-card {
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.Ridam-landing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px rgba(75, 48, 93, 0.19);
+}
+
+.Ridam-landing-button {
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.Ridam-landing-button:hover {
+    background-color: #49325f;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(73, 50, 95, 0.22);
+}
+
+.Ridam-social-links a {
+    display: inline-block;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.Ridam-social-links a:hover {
+    color: #49325f;
+    background-color: #e8dcef;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 650px) {
+    .Ridam-landing { min-height: auto; }
+}
+
+
+    </style>
+</head>
+<body class="Ridam-home-page">
+
+    <div class="Ridam-landing">
+
+        <div class="Ridam-landing-card">
+            <a href="Assignment.html" class="Ridam-landing-title">Linux</a>
+
+            <h2>Ridam Palia</h2>
+
+            <p class="Ridam-course">BCA | Semester 1</p>
+
+            <p class="Ridam-description">Linux Shell Script Assignments</p>
+            
+            <a href="Assignment.html" class="Ridam-landing-button">Explore Assignments </a>
+
+            <div class="Ridam-social-links">
+
+                <a href="https://github.com/ridampalia25-cell" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+                
+                <a href="https://www.linkedin.com/in//" target="_blank"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

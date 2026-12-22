@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Assignments - Ridam Paliya</title>
+<style>
+  :root{--bg:#f4f5fb;--card:#fff;--ink:#1c1e33;--mute:#62657e;--line:#e3e5f0;--accent:#5b4bdb;--code:#161826;--codeink:#e6e8f5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .site-head{position:sticky;top:0;z-index:5;background:linear-gradient(100deg,#2b2170,#5b4bdb);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .name{font-size:1.35rem;font-weight:700;letter-spacing:.5px}
+  .sub{font-size:.9rem;opacity:.85}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+  nav{position:sticky;top:80px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:calc(100vh - 150px);overflow:auto}
+  nav h3{font-size:.95rem;margin:0 8px 8px}
+  nav ul{list-style:none}
+  nav a{display:flex;gap:10px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem}
+  nav a span{color:var(--accent);font-weight:700}
+  nav a:hover,nav a:focus-visible{background:#eceafd}
+  .intro{margin-bottom:22px}
+  .intro h1{font-size:1.9rem;line-height:1.25}
+  .intro p{color:var(--mute)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:24px;box-shadow:0 6px 20px rgba(30,30,80,.06)}
+  .card:target{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,75,219,.2)}
+  .card-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+  .badge{flex:none;width:46px;height:46px;border-radius:12px;background:#eceafd;color:var(--accent);display:grid;place-items:center;font-weight:800}
+  h2{font-size:1.15rem}
+  .card-head p{color:var(--mute);font-size:.92rem}
+  .code{background:var(--code);color:var(--codeink);border-radius:12px;overflow:hidden}
+  figcaption{display:flex;justify-content:space-between;padding:8px 14px;background:#232640;font-size:.8rem;color:#b9bddb}
+  .code ol{list-style:none;counter-reset:ln;padding:10px 0;overflow-x:auto}
+  .code li{counter-increment:ln;display:flex;min-width:max-content}
+  .code li::before{content:counter(ln);width:46px;flex:none;text-align:right;padding-right:14px;color:#6b6f94;font:.85rem/1.7 Consolas,monospace;user-select:none}
+  .code code{font:.88rem/1.7 Consolas,Menlo,monospace;white-space:pre;padding-right:16px}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  summary{cursor:pointer;font-weight:600}
+  .inputs{margin:8px 0;font-size:.9rem;color:var(--mute)}
+  kbd{background:#eceafd;color:var(--ink);border-radius:5px;padding:1px 7px;font-family:Consolas,monospace}
+  pre{background:#f0f1f8;border-radius:8px;padding:10px 12px;white-space:pre-wrap;font:.85rem/1.6 Consolas,monospace}
+  .top{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--accent);text-decoration:none}
+  .site-foot{background:#1c1745;color:#fff;text-align:center;padding:22px}
+  .site-foot small{display:block;opacity:.75}
+  @media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:14px}nav{position:static;max-height:none}}
+  @media print{
+    .site-head{position:static}
+    nav,.top{display:none}
+    .wrap{display:block;padding:0}
+    .card{box-shadow:none}
+    .code li{min-width:0}
+    .code code{white-space:pre-wrap}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body id="top">
+  <header class="site-head">
+    <span class="name">Ridam Paliya</span>
+    <span class="sub">Linux Assignment</span>
+  </header>
+  <div class="wrap">
+    <nav aria-label="Assignments">
+      <h3>Index</h3>
+      <ul>
+      <li><a href="#a3"><span>03</span>Sum of Digits</a></li>
+      <li><a href="#a4"><span>04</span>Total &amp; Percentage</a></li>
+      <li><a href="#a5"><span>05</span>Largest of Two</a></li>
+      <li><a href="#a6"><span>06</span>Age Difference</a></li>
+      <li><a href="#a7"><span>07</span>Calculator</a></li>
+      <li><a href="#a8"><span>08</span>Factorial</a></li>
+      <li><a href="#a9"><span>09</span>Reverse Number</a></li>
+      <li><a href="#a10"><span>10</span>Bubble Sort</a></li>
+      <li><a href="#a11"><span>11</span>Count Prime Numbers</a></li>
+      <li><a href="#a12"><span>12</span>String Concatenation</a></li>
+      <li><a href="#a13"><span>13</span>Upper &amp; Lower Case</a></li>
+      <li><a href="#a14"><span>14</span>Armstrong Number</a></li>
+      </ul>
+    </nav>
+    <main>
+      <section class="intro">
+        <h1>Linux Assignment</h1>
+        <p>Assignment 3 se 14 tak: poora code line number ke saath, aur sample output.</p>
+      </section>
+    <article class="card" id="a3">
+      <header class="card-head">
+        <span class="badge">03</span>
+        <div>
+          <h2>Assignment 3: Sum of Digits</h2>
+          <p>Write a shell script to input a three digit number and print sum of its digits.</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi3.sh</span><span>13 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter Three Digit Number&quot;</code></li>
+          <li><code>read number</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>sum=0</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>while [ $number -gt 0 ]</code></li>
+          <li><code>do</code></li>
+          <li><code>    digit=$((number%10))</code></li>
+          <li><code>    sum=$((sum+digit))</code></li>
+          <li><code>    number=$((number/10))</code></li>
+          <li><code>done</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>echo &quot;Sum of Three Digit Number is $sum&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>133</kbd></p>
+        <pre><samp>Enter Three Digit Number
+      Sum of Three Digit Number is 7</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a4">
+      <header class="card-head">
+        <span class="badge">04</span>
+        <div>
+          <h2>Assignment 4: Total &amp; Percentage</h2>
+          <p>Write a shell script to marks of a student in 3 subjects and display his percentage.</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi4.sh</span><span>14 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Marks of Subject One&quot;</code></li>
+          <li><code>read m1</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>echo &quot;Marks of Subject Two&quot;</code></li>
+          <li><code>read m2</code></li>
+          <li><code> </code></li>
+          <li><code>echo &quot;Marks of Subject Three&quot;</code></li>
+          <li><code>read m3</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>total=$((m1+m2+m3))</code></li>
+          <li><code>per=$((total*100/300))</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>echo &quot;Total Marks are $total&quot;</code></li>
+          <li><code>echo &quot;Percentage is $per%&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>90</kbd> <kbd>90</kbd> <kbd>85</kbd></p>
+        <pre><samp>Marks of Subject One
+Marks of Subject Two
+Marks of Subject Three
+Total Marks are 300
+Percentage is 88%</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a5">
+      <header class="card-head">
+        <span class="badge">05</span>
+        <div>
+          <h2>Assignment 5: Largest of Two</h2>
+          <p>Write a shell script to input two numbers and print largest of them.</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi5.sh</span><span>11 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter First Number&quot;</code></li>
+          <li><code>read n1</code></li>
+          <li><code>echo &quot;Enter Second Number&quot;</code></li>
+          <li><code>read n2</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>if [ $n1 -gt $n2 ]</code></li>
+          <li><code>then</code></li>
+          <li><code>    echo &quot;Largest Number is - $n1&quot;</code></li>
+          <li><code>else</code></li>
+          <li><code>    echo &quot;Largest Number is - $n2&quot;</code></li>
+          <li><code>fi</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>60</kbd> <kbd>65</kbd></p>
+        <pre><samp>Enter First Number
+Enter Second Number
+Largest Number is - 65</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a6">
+      <header class="card-head">
+        <span class="badge">06</span>
+        <div>
+          <h2>Assignment 6: Age Difference</h2>
+          <p>Write a shell script to accept the age of three students and find out the difference between
+the age of eldest and youngest student.</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi6.sh</span><span>30 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Age1&quot;</code></li>
+          <li><code>read a1</code></li>
+          <li><code>echo &quot;Age2&quot;</code></li>
+          <li><code>read a2</code></li>
+          <li><code>echo &quot;Age3&quot;</code></li>
+          <li><code>read a3</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>if [ $a1 -gt $a2 ] &amp;&amp; [ $a1 -gt $a3 ]</code></li>
+          <li><code>then </code></li>
+          <li><code>    largest=$a1</code></li>
+          <li><code>elif [ $a2 -gt $a1 ] &amp;&amp; [ $a2 -gt $a3 ]</code></li>
+          <li><code>then</code></li>
+          <li><code>    largest=$a2</code></li>
+          <li><code>else</code></li>
+          <li><code>    largest=$a3</code></li>
+          <li><code>fi</code></li>
+          <li><code>if [ $a1 -lt $a2 ] &amp;&amp; [ $a1 -lt $a3 ]</code></li>
+          <li><code>then</code></li>
+          <li><code>        younger=$a1</code></li>
+          <li><code>elif [ $a2 -lt $a1 ] &amp;&amp; [ $a2 -lt $a3 ]</code></li>
+          <li><code>then</code></li>
+          <li><code>        younger=$a2</code></li>
+          <li><code>else</code></li>
+          <li><code>        younger=$a3</code></li>
+          <li><code>fi</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>dif=$((largest-younger))</code></li>
+          <li><code>echo &quot;Eldest age is $largest&quot;</code></li>
+          <li><code>echo &quot;Youngest Age is $younger&quot;</code></li>
+          <li><code>echo &quot;Difference is $dif&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>23</kbd> <kbd>24</kbd> <kbd>22</kbd></p>
+        <pre><samp>Age1
+Age2
+Age3
+Eldest age is 24
+Youngest Age is 22
+Difference is 2</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a7">
+      <header class="card-head">
+        <span class="badge">07</span>
+        <div>
+          <h2>Assignment 7: Calculator</h2>
+          <p>Write a shell script to accept an operator and two numbers from the user and display
+result accordingly. </p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi7.sh</span><span>29 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter First Number&quot;</code></li>
+          <li><code>read a</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>echo &quot;Enter Second Number&quot;</code></li>
+          <li><code>read b</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>echo &quot;Enter Operator (+,-,/,*)&quot;</code></li>
+          <li><code>read op</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>case $op in</code></li>
+          <li><code>        +)</code></li>
+          <li><code>                result=$((a+b))</code></li>
+          <li><code>                ;;</code></li>
+          <li><code>        -)</code></li>
+          <li><code>                result=$((a-b))</code></li>
+          <li><code>                ;;</code></li>
+          <li><code>        /)</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>                result=$((a/b))</code></li>
+          <li><code>                ;;</code></li>
+          <li><code>        \*)</code></li>
+          <li><code>                result=$((a*b))</code></li>
+          <li><code>                ;;</code></li>
+          <li><code>        *)</code></li>
+          <li><code>                echo &quot;Invalid Operator&quot;</code></li>
+          <li><code>                ;;</code></li>
+          <li><code>esac</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>echo &quot;Result for ($op) is $result&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>19</kbd> <kbd>90</kbd> <kbd>+</kbd></p>
+        <pre><samp>Enter First Number
+Enter Second Number
+Enter Operator (+,-,/,*)
+Result for (+) is 109</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a8">
+      <header class="card-head">
+        <span class="badge">08</span>
+        <div>
+          <h2>Assignment 8: Factorial</h2>
+          <p>Write a shell script to input a number and print its factorial.</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi8.sh</span><span>13 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter Number&quot;</code></li>
+          <li><code>read n</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>i=1</code></li>
+          <li><code>fact=1</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>while [ $i -le $n ]</code></li>
+          <li><code>do</code></li>
+          <li><code>        fact=$((fact*i))</code></li>
+          <li><code>        i=$((i+1))</code></li>
+          <li><code>done</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>echo &quot;Factorial of $n is $fact&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>5</kbd></p>
+        <pre><samp>Enter Number
+Factorial of 5 is 120</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a9">
+      <header class="card-head">
+        <span class="badge">09</span>
+        <div>
+          <h2>Assignment 9: Reverse Number</h2>
+          <p>Write a shell script to input a number and print its reverse. </p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi9.sh</span><span>12 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter a Number&quot;</code></li>
+          <li><code>read num</code></li>
+          <li><code>rev=0</code></li>
+          <li><code>temp=$num</code></li>
+          <li><code>while [ $num -gt 0 ]</code></li>
+          <li><code>do</code></li>
+          <li><code>     digit=$((num%10))</code></li>
+          <li><code>     rev=$((rev*10+digit))</code></li>
+          <li><code>     num=$((num/10))</code></li>
+          <li><code>done</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>echo &quot;Reverse of $temp is $rev&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>12345</kbd></p>
+        <pre><samp>Enter a Number
+Reverse of 578 is 875 </samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a10">
+      <header class="card-head">
+        <span class="badge">10</span>
+        <div>
+          <h2>Assignment 10: Bubble Sort</h2>
+          <p>Write a shell script to input 10 numbers in an array and sort them in ascending order</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi10.sh</span><span>21 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter 10 Numbers&quot;</code></li>
+          <li><code>for ((i=0;i&lt;10;i++))</code></li>
+          <li><code>do</code></li>
+          <li><code>    read arr[$i]</code></li>
+          <li><code>done</code></li>
+          <li><code>for((i=0;i&lt;10;i++))</code></li>
+          <li><code>do</code></li>
+          <li><code>    for((j=0;j&lt;9-i;j++))</code></li>
+          <li><code>    do</code></li>
+          <li><code>        if [ ${arr[$j]} -gt ${arr[$((j+1))]} ] </code></li>
+          <li><code>        then</code></li>
+          <li><code>            temp=${arr[$j]}</code></li>
+          <li><code>            arr[$j]=${arr[$((j+1))]}</code></li>
+          <li><code>            arr[$((j+1))]=$temp</code></li>
+          <li><code>        fi</code></li>
+          <li><code>    done</code></li>
+          <li><code>done</code></li>
+          <li><code>for value in &quot;${arr[@]}&quot;</code></li>
+          <li><code>do</code></li>
+          <li><code>    echo -n &quot;$value &quot;</code></li>
+          <li><code>done</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>0</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd></p>
+        <pre><samp>Enter 10 Numbers
+9 8 7 6 5 4 3 2 1 0</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a11">
+      <header class="card-head">
+        <span class="badge">11</span>
+        <div>
+          <h2>Assignment 11: Count Prime Numbers</h2>
+          <p>Write a shell script to input 10 numbers in an array and find the count of prime numbers.</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi11.sh</span><span>30 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter 10 Number&quot;</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>for ((i=0; i&lt;10; i++))</code></li>
+          <li><code>do</code></li>
+          <li><code>        read arr[$i]</code></li>
+          <li><code>done</code></li>
+          <li><code>count=0</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>for ((i=0; i&lt;10; i++))</code></li>
+          <li><code>do</code></li>
+          <li><code>        num=${arr[$i]}</code></li>
+          <li><code>        flag=0</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>        if [ $num -gt 1 ]</code></li>
+          <li><code>        then</code></li>
+          <li><code>                for ((j=2; j&lt;num; j++))</code></li>
+          <li><code>                do</code></li>
+          <li><code>                        if [ $((num % j)) -eq 0 ]</code></li>
+          <li><code>                        then</code></li>
+          <li><code>                                flag=1</code></li>
+          <li><code>                                break</code></li>
+          <li><code>                        fi</code></li>
+          <li><code>                done</code></li>
+          <li><code>                if [ $flag -eq 0 ]</code></li>
+          <li><code>                then</code></li>
+          <li><code>                        count=$((count+1))</code></li>
+          <li><code>                fi</code></li>
+          <li><code>        fi</code></li>
+          <li><code>done</code></li>
+          <li><code>echo &quot;Total Prime Numbers Are = $count&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>1</kbd></p>
+        <pre><samp>Enter 10 Number
+Total Prime Numbers Are = 4</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a12">
+      <header class="card-head">
+        <span class="badge">12</span>
+        <div>
+          <h2>Assignment 12: String Concatenation</h2>
+          <p>Write a shell script to concatenate two strings.</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi12.sh</span><span>5 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter First String -- &quot;</code></li>
+          <li><code>read s1</code></li>
+          <li><code>echo &quot;Enter Second String -- &quot;</code></li>
+          <li><code>read s2</code></li>
+          <li><code>echo &quot;Concatenated String is - $s1 $s2&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>Ridam</kbd> <kbd>Paliya</kbd></p>
+        <pre><samp>Enter First String -- 
+Enter Second String -- 
+Concatenated String is - Ridam Paliya</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a13">
+      <header class="card-head">
+        <span class="badge">13</span>
+        <div>
+          <h2>Assignment 13: Upper &amp; Lower Case</h2>
+          <p>Write a shell script to convert a string into upper case and lower case</p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi13.sh</span><span>6 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter A String&quot;</code></li>
+          <li><code>read s</code></li>
+          <li><code>upper=${s^^}</code></li>
+          <li><code>low=${s,,}</code></li>
+          <li><code>echo &quot;UpperCase = $upper&quot;</code></li>
+          <li><code>echo &quot;LowerCase = $low&quot;</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>Ridam</kbd></p>
+        <pre><samp>Enter A String
+UpperCase = RIDAM
+LowerCase = ridam</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    <article class="card" id="a14">
+      <header class="card-head">
+        <span class="badge">14</span>
+        <div>
+          <h2>Assignment 14: Armstrong Number</h2>
+          <p>Write a shell script to print number is Armstrong or not. </p>
+        </div>
+      </header>
+      <figure class="code">
+        <figcaption><span>assi14.sh</span><span>21 lines</span></figcaption>
+        <ol>
+          <li><code>echo &quot;Enter A number&quot;</code></li>
+          <li><code>read num</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>temp=$num</code></li>
+          <li><code>sum=0</code></li>
+          <li><code>len=${#num}</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>while [ $temp -gt 0 ]</code></li>
+          <li><code>do</code></li>
+          <li><code>        digit=$((temp%10))</code></li>
+          <li><code>        power=$((digit**len))</code></li>
+          <li><code>        sum=$((sum+power))</code></li>
+          <li><code>        temp=$((temp/10))</code></li>
+          <li><code>done</code></li>
+          <li><code>&nbsp;</code></li>
+          <li><code>if [ $sum -eq $num ]</code></li>
+          <li><code>then</code></li>
+          <li><code>        echo &quot;$num Is Armstrong Number&quot;</code></li>
+          <li><code>else</code></li>
+          <li><code>        echo &quot;$num Is Not A Armstrong Number&quot;</code></li>
+          <li><code>fi</code></li>
+        </ol>
+      </figure>
+      <details open>
+        <summary>Sample Output</summary>
+        <p class="inputs">Input: <kbd>153</kbd></p>
+        <pre><samp>Enter A number
+153 Is Armstrong Number</samp></pre>
+      </details>
+      <a class="top" href="#top">&uarr; Upar jayein</a>
+    </article>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <span class="name">Ridam Paliya</span>
+    <small>Shell Scripting Assignments</small>
+  </footer>
+</body>
+</html>
